@@ -6,13 +6,14 @@
 
 ## Agent workflow
 
-AI agents should use the shared gateway through `dcc-mcp-cli`; IDE users may
+AI agents should use the shared gateway through `dccmcp`; IDE users may
 continue to use the MCP endpoint. Prefer typed skills and tools over raw scripts.
 
 ### Install or update the CLI
 
-`dcc-mcp-cli` is the preferred control path for every shell-capable agent. If
-it is missing, ask the user before installing the latest official release:
+`dccmcp` is the preferred control path for every shell-capable agent.
+`dcc-mcp-cli` remains a compatibility command. If the CLI is missing, ask the
+user before installing the latest official release:
 
 ```bash
 # Linux/macOS
@@ -25,25 +26,26 @@ powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc
 Keep an official build current through the release manifest:
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
 
-`update apply` downloads and stages the latest CLI for the next launch. It
+`update` downloads and stages the latest CLI for the next launch. It
 does not update a running `dcc-mcp-server`; update that server in its own
 environment.
 
 ```bash
-dcc-mcp-cli dcc-types
-dcc-mcp-cli list
-dcc-mcp-cli search --query "<task>" --dcc-type maya
-dcc-mcp-cli describe <tool-slug>
-dcc-mcp-cli call <tool-slug> --json '{"key":"value"}'
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "<task>" --dcc-type maya
+dccmcp describe <tool-slug>
+dccmcp call <tool-slug> --json '{"key":"value"}'
 ```
 
 `dcc-types` reports release-catalog support; `list` reports live sessions. If a
-tool belongs to an inactive progressive skill, call `dcc-mcp-cli load-skill <skill-name> --dcc-type maya` before retrying. For post-task improvement,
-attach a stable session id with `--meta-json`, query `dcc-mcp-cli stats --range 24h --session-id <task-id>`, then pass the bounded evidence to the
+tool belongs to an inactive progressive skill, follow the search result's next
+step to load it. For post-task improvement,
+attach a stable session id with `--meta-json`, query `dccmcp stats --range 24h --session-id <task-id>`, then pass the bounded evidence to the
 `review_skill_improvement` prompt from `dcc-mcp-skills-creator`.
 
 
@@ -85,11 +87,13 @@ icon.png                        ← marketplace icon
 ## Install
 
 ```bash
-dcc-mcp marketplace install dcc-mcp-maya-mgear --dcc maya
+dccmcp marketplace install dcc-mcp-maya-mgear --dcc maya
+dccmcp reload-skills --dcc-type maya
 ```
 
-Installed to `~/.dcc-mcp/marketplace/maya/dcc-mcp-maya-mgear/`. After install,
-the skill is automatically registered with the running Maya adapter.
+The install command reports the installed path. Reload asks running Maya
+adapters to rescan their skill paths; check its result and use search to confirm
+the skill is available before loading or calling its tools.
 
 ## Skills
 
@@ -146,13 +150,27 @@ mgear_import_to_scene(descriptor={"asset_id": "biped", "variants": [{"local_path
 and finally from a name heuristic.  It reports which one matched
 (`detection_method`), creates missing parent directories, and reads the file
 back — a missing or zero-byte file is reported as a failure, not a success.
+Before export it attempts to remove an existing file at the destination, so
+use a new path or back up the previous export; an export failure can leave the
+old file removed.
+
+`create_shifter_guide_from_template` accepts a `parameters` argument, but the
+current implementation reserves it for future use and does not apply it.
+
+For `mgear_import_to_scene`, prefer `material_mode="as_authored"` unless the
+other modes have been checked for the scene. `default_gray` calls Maya's
+`hyperShade` without explicitly selecting the imported nodes, so it does not
+guarantee that only those nodes receive the material. `skip` attempts to remove
+shading engines connected to imported nodes; shared engines can also affect
+other scene objects. Back up the scene before using these modes.
 
 ## Prerequisites
 
 - Autodesk Maya 2022+
 - [dcc-mcp-maya](https://github.com/dcc-mcp/dcc-mcp-maya) installed and configured
 - [mGear Shifter](https://github.com/mgear-dev/mgear) installed and accessible from Maya
-- dcc-mcp-core >= 0.18.2
+- dcc-mcp-core >= 0.18.36 for the import-to-scene skill's asset-import
+  contract; the full range of Core/Maya combinations has not been verified
 
 ## Related
 

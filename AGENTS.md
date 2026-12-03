@@ -5,18 +5,19 @@
 
 ## Repo shape — read this first
 
-This is a **skill-only repository**. There is no `pyproject.toml`, no Python package, no `justfile`, and no PyPI publish step. The deliverable is the two skill directories under `skill/`, installed from Git through the [marketplace](https://github.com/dcc-mcp/marketplace):
+This is a **skill-only repository**. There is no `pyproject.toml`, Python package, or PyPI publish step. The deliverable is the two skill directories under `skill/`, installed from Git through the [marketplace](https://github.com/dcc-mcp/marketplace):
 
 ```bash
-dcc-mcp marketplace install dcc-mcp-maya-mgear --dcc maya
-# -> ~/.dcc-mcp/marketplace/maya/dcc-mcp-maya-mgear/
+dccmcp marketplace install dcc-mcp-maya-mgear --dcc maya
+dccmcp reload-skills --dcc-type maya
 ```
 
 If you were looking for an adapter package with a `src/` layout, you are in the wrong repo — that is `dcc-mcp-maya`.
 
 ## Build & test
 
-CI runs everything on Python 3.12 with plain commands. No justfile — do not invent `vx just` recipes here.
+CI runs the skill checks on Python 3.12 with plain commands. The root
+`justfile` currently provides a toolchain check, not skill test recipes.
 
 ```bash
 pip install ruff
