@@ -12,16 +12,35 @@ continue to use the MCP endpoint. Prefer typed skills and tools over raw scripts
 ### Install or update the CLI
 
 `dccmcp` is the preferred control path for every shell-capable agent.
-`dcc-mcp-cli` remains a compatibility command. If the CLI is missing, ask the
-user before installing the latest official release:
+`dcc-mcp-cli` remains a compatibility command. An older Core installation may
+provide only `dcc-mcp-cli`; its self-update does not guarantee that `dccmcp`
+will be created. If `dccmcp` is missing, ask the user before installing the
+latest official standalone CLI. Its installer places both command names in the
+install directory:
 
-```bash
-# Linux/macOS
-curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.sh | sh
+Linux/macOS:
 
-# Windows PowerShell
-powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+```sh
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
 ```
+
+Windows PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+Before using the commands below, make sure `dccmcp` resolves on `PATH` and
+check its version with `dccmcp --version`. On Linux/macOS, inspect both names
+with `command -v dccmcp` and `command -v dcc-mcp-cli`. In PowerShell, use
+`Get-Command dccmcp,dcc-mcp-cli -All`. If another installation takes
+precedence, adjust `PATH` or use the intended executable path. The Windows
+installer may require a new terminal; on Linux/macOS add the install directory
+to `PATH` if needed.
 
 Keep an official build current through the release manifest:
 
