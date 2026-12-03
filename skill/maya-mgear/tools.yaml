@@ -63,7 +63,7 @@ tools:
         description: Optional parent guide name for hierarchy.
       parameters:
         type: object
-        description: Additional template-specific parameters as key-value pairs.
+        description: Reserved for future use; the current implementation does not apply these parameters.
 
 - name: build_shifter_rig
   description: Build a rig from an existing Shifter guide in the scene.
