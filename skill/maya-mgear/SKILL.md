@@ -2,7 +2,7 @@
 name: maya-mgear
 description: mGear Shifter deep integration - inspect environments, list components, create guides, build rigs, export rigs to FBX/Alembic, export templates, and import sample templates.
 license: MIT
-compatibility: "dcc-mcp-core 0.18+"
+compatibility: "dcc-mcp-core 0.22.2+"
 metadata:
   dcc-mcp:
     version: v0.7.1

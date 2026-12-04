@@ -190,8 +190,10 @@ other scene objects. Back up the scene before using these modes.
 - Autodesk Maya 2022+
 - [dcc-mcp-maya](https://github.com/dcc-mcp/dcc-mcp-maya) installed and configured
 - [mGear Shifter](https://github.com/mgear-dev/mgear) installed and accessible from Maya
-- dcc-mcp-core >= 0.18.36 for the import-to-scene skill's asset-import
+- dcc-mcp-core >= 0.22.2 for the import-to-scene skill's asset-import
   contract; the full range of Core/Maya combinations has not been verified
+- Python 3.7+ on the Maya host. `dcc-mcp-core` retains Python 3.7
+  compatibility through 2026-12-31 as an organization policy.
 
 ## Related
 

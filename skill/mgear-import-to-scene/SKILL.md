@@ -2,7 +2,7 @@
 name: mgear-import-to-scene
 description: Import asset files into Maya scene with mGear rigging context awareness, following the dcc_mcp_core.asset_import contract.
 license: MIT
-compatibility: "dcc-mcp-core 0.18.36+"
+compatibility: "dcc-mcp-core 0.22.2+"
 metadata:
   dcc-mcp:
     version: v0.6.0
