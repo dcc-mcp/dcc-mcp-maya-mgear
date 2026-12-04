@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.2](https://github.com/dcc-mcp/dcc-mcp-maya-mgear/compare/dcc-mcp-maya-mgear-v0.9.1...dcc-mcp-maya-mgear-v0.9.2) (2026-12-04)
+
+
+### Documentation
+
+* clarify CLI update application timing ([ba3e650](https://github.com/dcc-mcp/dcc-mcp-maya-mgear/commit/ba3e650b846420a55060282f253eb8a8245a6ce4))
+* clarify mgear installation and safety ([0cc99c2](https://github.com/dcc-mcp/dcc-mcp-maya-mgear/commit/0cc99c2a1373e53f7804441f98abf028e2581435))
+* clarify reserved guide parameters ([966877e](https://github.com/dcc-mcp/dcc-mcp-maya-mgear/commit/966877efad106d28aa459cd1f358886dfa2088ac))
+* explain migration to standalone CLI ([8d7b48e](https://github.com/dcc-mcp/dcc-mcp-maya-mgear/commit/8d7b48ea9fe732fe36396c9eb6847b78c3dad6a5))
+* raise dcc-mcp-core baseline to 0.22.2 ([604a42d](https://github.com/dcc-mcp/dcc-mcp-maya-mgear/commit/604a42d17d78881ff03a45d0bd83cb1b61abd349))
+* raise dcc-mcp-core baseline to 0.22.2 ([6a754cd](https://github.com/dcc-mcp/dcc-mcp-maya-mgear/commit/6a754cde6f8f4f4da076861ee64ad9e5a4c775e6))
+
 ## [0.9.1](https://github.com/dcc-mcp/dcc-mcp-maya-mgear/compare/dcc-mcp-maya-mgear-v0.9.0...dcc-mcp-maya-mgear-v0.9.1) (2026-09-27)
 
 
