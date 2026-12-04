@@ -14,6 +14,7 @@
         "mgear"
       ],
       "version": "0.9.1",
+      "min_core_version": "0.22.2",
       "icon": "icon.png",
       "install": {
         "type": "git",
